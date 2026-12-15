@@ -1,7 +1,7 @@
 import App from "@/app/app.js";
 import routes from "@/app/routes/index.js";
+import { prisma } from "@/core/database/db.js";
 import { logger } from "@/core/utils/index.js";
-import { prisma } from "@tests/lib/db.js";
 import closeWithGrace from "close-with-grace";
 
 const app = await new App(routes).init();
