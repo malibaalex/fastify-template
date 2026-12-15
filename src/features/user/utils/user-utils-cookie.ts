@@ -3,18 +3,29 @@ import type { FastifyReply } from "fastify";
 
 import { env } from "@/core/utils/utils-env.js";
 
+export interface CookieUtilsOptions {
+  accessPath?: string;
+  refreshPath?: string;
+}
+
 class CookieUtils {
   private readonly accessOptions: CookieSerializeOptions;
   private readonly refreshOptions: CookieSerializeOptions;
 
-  constructor() {
+  constructor(options?: CookieUtilsOptions) {
     const base: CookieSerializeOptions = {
       httpOnly: true,
       secure: env.NODE_ENV === "production",
       sameSite: "strict",
     };
-    this.accessOptions = { ...base, path: "/api" };
-    this.refreshOptions = { ...base, path: "/api/v1/auth" };
+    this.accessOptions = {
+      ...base,
+      path: options?.accessPath ?? "/api",
+    };
+    this.refreshOptions = {
+      ...base,
+      path: options?.refreshPath ?? "/api/v1/auth",
+    };
   }
 
   /** Sets the access token HTTP-only cookie on the response (maxAge in seconds). */
