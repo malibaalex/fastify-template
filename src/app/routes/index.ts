@@ -1,8 +1,8 @@
 import type { FastifyPluginAsync } from "fastify";
 
 import userRoutes from "@/app/routes/v1/user-routes.js";
-// import productRoutes from "@/features/product/product-routes.js";
-// import orderRoutes from "@/features/order/order-routes.js";
+// import productRoutes from "@/app/routes/v1/product-routes.js";
+// import orderRoutes from "@/app/routes/v1/order-routes.js";
 
 const v1Routes: FastifyPluginAsync = async (app) => {
   await app.register(userRoutes, { prefix: "/auth" });

@@ -55,7 +55,9 @@ class App extends Base {
 
     this.instance = Fastify({
       loggerInstance: logger,
-      trustProxy: resolveTrustProxy(env.TRUST_PROXY),
+      trustProxy: resolveTrustProxy(
+        env.TRUST_PROXY > 0 ? env.TRUST_PROXY : false,
+      ),
       bodyLimit: 100 * 1024, // 100kb
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       genReqId: (_req) => randomUUID(),
@@ -108,6 +110,7 @@ class App extends Base {
 
     await this.instance.register(rateLimit, {
       global: false,
+      hook: "preValidation",
     });
   }
 

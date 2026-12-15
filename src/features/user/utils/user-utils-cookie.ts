@@ -14,7 +14,7 @@ class CookieUtils {
       sameSite: "strict",
     };
     this.accessOptions = { ...base, path: "/api" };
-    this.refreshOptions = { ...base, path: "/api/auth" };
+    this.refreshOptions = { ...base, path: "/api/v1/auth" };
   }
 
   /** Sets the access token HTTP-only cookie on the response (maxAge in seconds). */
