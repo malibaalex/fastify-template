@@ -1,5 +1,4 @@
 import { z } from "zod";
-import type { Rule } from "@/core/base/base-validator.js";
 
 export const querySchemas = {
   query: z.object({
@@ -9,7 +8,3 @@ export const querySchemas = {
 };
 
 export type QueryParams = z.infer<typeof querySchemas.query>;
-
-export const queryRules = {
-  query: [{ source: "query", schema: querySchemas.query }],
-} satisfies Record<string, Rule[]>;

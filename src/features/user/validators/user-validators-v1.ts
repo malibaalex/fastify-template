@@ -1,7 +1,5 @@
 import { z } from "zod";
 
-import { idSchemas } from "@/core/validator/validator-id.js";
-
 // Single source of truth for every user field.
 // Define a field once here, then compose it into create/update below.
 export const userFields = {
