@@ -1,0 +1,1 @@
+Read `CLAUDE.md` in this folder first. It is the source of truth for this repository's structure and rules.

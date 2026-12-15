@@ -42,8 +42,8 @@ describe(`POST ${ROUTES.refresh}`, () => {
       userDeps.Utils.Token.verifyAccess(cookieValue(res, "access_token")!)?.sub,
     ).toBe(user.id);
     expect(findSetCookie(res, "refresh_token")).toMatch(
-      /Path=\/api\/auth(;|$)/,
-    );
+  /Path=\/api\/v1\/auth(;|$)/,
+);
   });
 
   it("replaces the stored token: old hash gone, new hash saved", async () => {

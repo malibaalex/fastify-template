@@ -48,7 +48,6 @@ jobs:
       - run: pnpm check
       - run: pnpm build
 
-  # TODO: re-enable once the tests are updated for the features/ layout.
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

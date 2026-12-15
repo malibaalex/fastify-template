@@ -18,8 +18,6 @@ export default defineConfig(({ mode }) => ({
 
     // runs once: applies migrations to the test database
     globalSetup: ["./tests/global-setup.ts"],
-    // runs before every test file: disables rate limiting
-    setupFiles: ["./tests/setup.ts"],
 
     // "" prefix = expose ALL variables, not just VITE_*.
     // Loads .env, .env.local, .env.test, .env.test.local (later files win),
